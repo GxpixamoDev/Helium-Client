@@ -2,9 +2,13 @@
 
 The active Rust client and its launcher are in `horizon-main/`. See [roadmap.md](roadmap.md) for the OS migration handoff. This branch includes browsable source from the active tree, the reference tree and the earlier Zig prototype. Some machine-specific files and key fixtures appear only in the encrypted snapshot.
 
+## Download the packaged build
+
+The private release also includes [the packaged Linux launcher and client](https://github.com/GxpixamoDev/helium-client-backup-2026-12-08/releases/download/os-migration-2026-12-08/helium-linux-x86_64.tar.gz) and [the friends and wardrobe service](https://github.com/GxpixamoDev/helium-client-backup-2026-12-08/releases/download/os-migration-2026-12-08/helium-network.tar.gz). These two packages can be downloaded individually with your GitHub login. The roadmap records their build dates and checksums.
+
 ## Restore the full snapshot on Linux
 
-Open the [migration release](../../releases/tag/os-migration-2026-12-08). Use the recovery key saved separately as `Helium-Client-Backup-Recovery-2026-12-08.txt` beside the original project directory. Keep a copy of that file in your password manager or on a separate drive before reinstalling.
+Open the [migration release](https://github.com/GxpixamoDev/helium-client-backup-2026-12-08/releases/tag/os-migration-2026-12-08). Use the recovery key saved separately as `Helium-Client-Backup-Recovery-2026-12-08.txt` beside the original project directory. Keep a copy of that file in your password manager or on a separate drive before reinstalling.
 
 With GitHub CLI signed into the repository owner's account or another account granted private access, download the assets into an empty directory. Install GNU tar, GnuPG, zstd and GNU coreutils for extraction. Use a Linux filesystem with enough room for the project, home data and sparse VM disk.
 
