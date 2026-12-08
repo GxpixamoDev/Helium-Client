@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Helium | Client tools</title>
+    <link rel="icon" href="/logo.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="/logo.png" alt="" /><strong>Helium</strong>
+      <nav aria-label="Client tools">
+        <button id="featuresTab">Client mods</button
+        ><button id="partyTab">Party</button
+        ><button id="friendsTab">Friends</button
+        ><button id="skinsTab">Skins</button
+        ><button id="connectionsTab">Connections</button>
+      </nav>
+    </header>
+    <main>
+      <p id="status" role="status"></p>
+      <section id="features" hidden>
+        <h1>Client mods</h1>
+        <p>
+          Choose features for your Helium instance while the game is closed.
+          In-game, open PvP &amp; HUD to position and resize widgets. Install
+          third-party mods from the native launcher's Mods page.
+        </p>
+        <label
+          >Find a feature<input
+            type="search"
+            id="filter"
+            placeholder="Search by name or category"
+        /></label>
+        <div id="switches"></div>
+        <h2>Vanilla PvP tiers</h2>
+        <p>
+          Look up a name on MCTiers and save its dated ranking. Turn on tier
+          display in Helium Companion to show saved players’ ranks in the tab
+          list.
+        </p>
+        <form id="tierLookup">
+          <label
+            >Minecraft username<input
+              id="tierName"
+              required
+              maxlength="16" /></label
+          ><button>Look up and save</button>
+        </form>
+        <ul id="tierList"></ul>
+      </section>
+      <section id="party">
+        <h1>Party chat</h1>
+        <div id="lobby">
+          <p>
+            Talk with friends while playing on different servers. Send your
+            invite only to people you want in your party. Direct invites include
+            your network addresses.
+          </p>
+          <label
+            >Party name<input id="name" maxlength="24" autocomplete="nickname"
+          /></label>
+          <label
+            >Invite code<input
+              id="code"
+              maxlength="1073"
+              placeholder="Paste a friend’s code"
+              spellcheck="false"
+          /></label>
+          <div class="row">
+            <button id="host">Create party</button
+            ><button id="join">Join with code</button>
+          </div>
+        </div>
+        <div id="room" hidden>
+          <label id="inviteLabel" hidden
+            >Party invite<input id="invite" readonly /></label
+          ><button id="copy" hidden>Copy invite</button>
+          <p id="reach"></p>
+          <h2>Members</h2>
+          <ul id="people"></ul>
+          <div class="row">
+            <button id="mic">Enable microphone</button
+            ><button id="deafen">Mute speakers</button
+            ><button id="gameLink">Connect game</button
+            ><button id="leave">Leave party</button>
+          </div>
+          <p id="gameHelp" hidden></p>
+          <div id="nearbyControls" hidden>
+            <label
+              ><input id="nearbyVoice" type="checkbox" /> Nearby voice (32
+              blocks)</label
+            >
+            <p>
+              Share your Minecraft profile ID and nearby party members’ volume
+              levels with this party. Only nearby members who opt in can hear
+              each other.
+            </p>
+          </div>
+          <h2>Messages</h2>
+          <ol id="messages" aria-live="polite"></ol>
+          <form id="send">
+            <label
+              >Message<input
+                id="message"
+                maxlength="500"
+                autocomplete="off" /></label
+            ><button>Send</button>
+          </form>
+        </div>
+      </section>
+      <section id="friends" hidden>
+        <h1>Friends</h1>
+        <form id="friendLogin">
+          <label
+            >Nickname<input
+              id="friendName"
+              maxlength="24"
+              required
+              autocomplete="nickname"
+          /></label>
+          <label><input type="checkbox" id="friendVerified"> Use my signed-in Minecraft account</label>
+          <p>Minecraft accounts keep the same friend code across devices. A nickname uses this launcher profile.</p>
+          <button>Go online</button>
+        </form>
+        <div id="friendSession" hidden>
+          <div class="row">
+            <label>Your friend code<input id="friendCode" readonly /></label
+            ><button id="friendOffline">Go offline</button>
+          </div>
+          <label
+            ><span
+              ><input id="friendDiscover" type="checkbox" /> Let online players
+              find my nickname</span
+            ></label
+          >
+          <form id="friendRequest">
+            <label
+              >Friend code<input
+                id="friendTarget"
+                required
+                maxlength="24"
+                spellcheck="false" /></label
+            ><button>Send request</button>
+          </form>
+          <form id="friendSearch">
+            <label
+              >Search online nicknames<input
+                id="friendQuery"
+                required
+                minlength="3"
+                maxlength="24" /></label
+            ><button>Search</button>
+          </form>
+          <div id="friendResults"></div>
+          <div id="contacts"></div>
+          <div id="directPanel" hidden>
+            <h2 id="directTitle"></h2>
+            <ol id="directMessages" aria-live="polite"></ol>
+            <form id="directSend">
+              <label
+                >Private message<input
+                  id="directText"
+                  required
+                  maxlength="500"
+                  autocomplete="off" /></label
+              ><button>Send</button>
+            </form>
+            <button id="directInvite">Send this party’s invite</button>
+          </div>
+        </div>
+      </section>
+      <section id="skins" hidden>
+        <h1>Skin library</h1>
+        <p id="account">
+          Select a Minecraft account in the native launcher to wear a skin.
+        </p>
+        <div class="grid">
+          <form id="import">
+            <h2>Import skin</h2>
+            <label
+              >Skin PNG<input id="file" type="file" required accept="image/png"
+            /></label>
+            <label>Name<input id="skinName" maxlength="64" required /></label
+            ><label
+              >Arm model<select id="model">
+                <option value="classic">Classic</option>
+                <option value="slim">Slim</option>
+              </select></label
+            ><button>Save to library</button>
+          </form>
+          <div>
+            <h2>Saved skins</h2>
+            <label>Skin<select id="saved"></select></label>
+            <div class="skin-stage">
+              <canvas
+                id="preview"
+                width="16"
+                height="32"
+                aria-label="Character skin preview"
+              ></canvas>
+            </div>
+            <button id="rotate" disabled>Show back</button>
+            <div class="row">
+              <button id="wear">Wear on account</button
+              ><button id="remove">Remove</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="connections" hidden>
+        <h1>Connections</h1>
+        <form id="connectionForm">
+          <label
+            >Friend relay<input
+              id="relay"
+              placeholder="relay.example.org:7000"
+              autocomplete="off"
+          /></label>
+          <label
+            >Party connection<select id="pathMode">
+              <option value="auto">Automatic</option>
+              <option value="relay">Relay only</option>
+              <option value="direct">Direct only</option>
+            </select></label
+          >
+          <label
+            >Friend directory<input
+              id="directory"
+              placeholder="wss://network.client.playhelium.click/friends"
+              autocomplete="off"
+          /></label>
+          <label
+            >Microsoft application ID<input
+              id="clientId"
+              placeholder="Public application ID (UUID)"
+              autocomplete="off"
+          /></label>
+          <p>
+            Use a relay you operate and a public client ID approved for
+            Minecraft. Environment variables supplied when starting the launcher
+            take precedence.
+          </p>
+          <button>Save connections</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Helium Replay Studio</title
+  ><link rel="icon" href="/mark.png" /><link
+    rel="stylesheet"
+    href="/theme.css"
+  />
+  <main>
+    <header>
+      <img src="/mark.png" alt="" /><strong>HELIUM</strong><span>Replay Studio</span
+      ><button id="close">Close Replay Studio</button>
+    </header>
+    <div id="status" role="status">Connecting…</div>
+    <section class="studio">
+      <div>
+        <small>CAPTURE</small>
+        <h2>Replay Studio</h2>
+        <p>Export an H.264 MP4 with stereo game audio.</p>
+      </div>
+      <label>Recording<select id="recording"></select></label>
+      <div class="row">
+        <label
+          >Resolution<select id="quality">
+            <option value="preview">360p</option>
+            <option selected value="hd">720p</option>
+            <option value="full">1080p</option>
+          </select></label
+        ><label
+          >Frame rate<select id="fps">
+            <option>24</option>
+            <option selected>30</option>
+            <option>60</option>
+          </select></label
+        >
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="audio" checked /> Include game audio</label>
+        <button id="render">Export MP4</button
+        ><button id="exports">Open exports</button>
+      </div>
+    </section>
+  </main>
+  <script src="/launcher.js" defer></script>
+</html>

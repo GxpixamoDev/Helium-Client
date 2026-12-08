@@ -1,0 +1,12 @@
+[package]
+name = "helium-companion"
+version = "0.2.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+horizon-mod-api = { path = "../../crates/horizon-mod-api" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace]

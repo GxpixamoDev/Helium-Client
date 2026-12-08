@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+out=target/local-linux
+stage=$(mktemp -d "$out/package.XXXXXX")
+trap 'rm -rf "$stage"' EXIT
+app="$stage/helium-linux"
+mkdir -p "$app/target/local-linux/media-tools" "$app/helium/site/public" "$app/mods/horizon/src/test/java/dev/horizonlab"
+cp -R helium/brand helium/shaders helium/launcher "$app/helium/"
+mkdir -p "$app/helium/party"
+cp helium/party/*.mjs helium/party/*.js helium/party/*.html helium/party/*.css helium/party/package*.json "$app/helium/party/"
+cp -R helium/party/cosmetics helium/party/shop "$app/helium/party/"
+(cd "$app/helium/party" && npm ci --omit=dev --ignore-scripts --no-fund --no-audit)
+cp helium/site/public/village.jpg "$app/helium/site/public/"
+cp helium-launcher LICENSE THIRD_PARTY_NOTICES.md research-lock.json "$app/"
+cp -R LICENSES "$app/"
+cp -R mods/horizon/src/test/java/dev/horizonlab/parity "$app/mods/horizon/src/test/java/dev/horizonlab/"
+for n in horizon-official horizon-prepare helium-launcher-native horizon-server horizon-relay helium-party-link; do strip --strip-unneeded -o "$app/target/local-linux/$n" "$out/$n"; done
+cp "$out/horizon-wasm-std.wasm" "$out/helium_companion.hmod" "$app/target/local-linux/"
+if [ -f "$out/replay-terrain-v2" ]; then cp "$out/replay-terrain-v2" "$app/target/local-linux/"; fi
+cp "$out"/media-tools/ff* "$app/target/local-linux/media-tools/"
+cp -R "$out/media-tools/licenses" "$app/target/local-linux/media-tools/"
+cp -R helium/network "$app/helium/"
+cp helium/README.md "$app/README.md"
+tar czf "$stage/client.tar.gz" -C "$stage" helium-linux
+mv "$stage/client.tar.gz" "$out/helium-linux-x86_64.tar.gz"

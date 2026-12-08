@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.cargo/bin:$PATH"
+export CARGO_HOME=${CARGO_HOME:-"$PWD/target/helium-launcher-build/cargo"}
+export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-"${XDG_CACHE_HOME:-$HOME/.cache}/helium-hosting-target"}
+export CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_DEV_INCREMENTAL=false
+export RUSTFLAGS=${RUSTFLAGS:--Zthreads=1}
+cargo build --locked -p horizon-friends --bin helium-party-link -p horizon-server --bin horizon-server -p horizon-relay --bin horizon-relay
+mkdir -p target/local-linux
+stage=$(mktemp -d target/local-linux/hosting.XXXXXX)
+trap 'rm -rf "$stage"' EXIT
+for n in horizon-server horizon-relay helium-party-link; do
+    install -s "$CARGO_TARGET_DIR/debug/$n" "$stage/$n"
+    mv "$stage/$n" "target/local-linux/$n"
+done

@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: #100f16;
+  color: #f5f2ff;
+  font:
+    16px/1.45 Inter,
+    system-ui,
+    sans-serif;
+}
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 22px;
+}
+header,
+.row,
+.launch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  margin: 18px 0 25px;
+}
+header img {
+  width: 34px;
+}
+header strong {
+  letter-spacing: 0.1em;
+}
+header span,
+small,
+label,
+p {
+  color: #c4bed3;
+}
+header button {
+  margin-left: auto;
+}
+.hero,
+.studio,
+details {
+  border: 1px solid #3b3749;
+  border-radius: 18px;
+  padding: 26px;
+  margin: 14px 0;
+  background: #1d1a25;
+}
+.hero {
+  min-height: 265px;
+  background:
+    linear-gradient(90deg, #14101df5, #20152b95),
+    url(/scenery.jpg) center 54% / cover;
+}
+.hero p,
+small {
+  font: 600 0.72rem/1.2 monospace;
+  letter-spacing: 0.15em;
+}
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5rem);
+  letter-spacing: -0.07em;
+  margin: 12px 0 20px;
+  line-height: 1;
+}
+.launch {
+  align-items: flex-end;
+}
+.studio h2 {
+  font-size: 2rem;
+  margin: 8px 0;
+}
+.studio p {
+  margin-top: 4px;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.85rem;
+}
+select,
+input,
+button {
+  font: inherit;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: white;
+  border: 1px solid #595363;
+  background: #292531;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover:enabled {
+  border-color: #c4b4ff;
+}
+.primary,
+#render {
+  color: #160e28;
+  background: #c8b9ff;
+  font-weight: 700;
+}
+.row,
+details label {
+  margin-top: 12px;
+}
+#status {
+  color: #d3c5fb;
+  padding: 6px 2px;
+}
+details button {
+  margin-top: 14px;
+}
+select {
+  max-width: 100%;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #cbabff;
+}

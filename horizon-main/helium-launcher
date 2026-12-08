@@ -1,0 +1,111 @@
+#!/bin/sh
+set -eu
+root=$(dirname "$(realpath "$0")")
+bin="$root/target/local-linux"
+data=${XDG_DATA_HOME:-$HOME/.local/share}
+export HORIZON_LAUNCHER_HOME=${HORIZON_LAUNCHER_HOME:-$data/helium-launcher}
+export HORIZON_LAUNCHER_LOCATION_FILE=${HORIZON_LAUNCHER_LOCATION_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/helium-launcher/location.json}
+export HORIZON_HOME=${HORIZON_HOME:-${HELIUM_GAME_DIR:-$data/horizon-rust/game}}
+export HELIUM_GAME_DIR="$HORIZON_HOME"
+export HORIZON_LAUNCHER_DESKTOP_EXEC="$root/helium-launcher"
+export HELIUM_LAUNCHER_ENTRY="$root/helium-launcher"
+export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
+export HORIZON_LAUNCHER_DESKTOP_ENTRY=1
+export HELIUM_BUNDLED_CLIENT=1
+export PATH="$bin/media-tools:$PATH"
+version="$HORIZON_LAUNCHER_HOME/versions/helium-local"
+resources="$version/.local/horizon-client/26.3"
+case "${1:-}" in
+    --friend-directory|--network-server) exec node "$root/helium/party/directory.mjs" ;;
+esac
+export HORIZON_COSMETICS_API=$(node "$root/helium/party/network-values.mjs")
+[ -n "$HORIZON_COSMETICS_API" ] || exit 1
+export HELIUM_STORE_URL="$HORIZON_COSMETICS_API/shop"
+export HORIZON_COSMETICS=1
+case "${1:-}" in
+    --party|--friends|--skins|--client-mods|--connections) exec node "$root/helium/party/start.mjs" "$@" ;;
+esac
+if [ -f "$HORIZON_LAUNCHER_HOME/helium-connections.json" ]; then
+    if saved=$(node "$root/helium/party/connection-values.mjs"); then
+        {
+            IFS= read -r saved_client
+            IFS= read -r saved_relay
+            IFS= read -r saved_mode
+        } <<HELIUM_SETTINGS
+$saved
+HELIUM_SETTINGS
+        if [ -n "$saved_client" ]; then export HORIZON_MSA_CLIENT_ID=${HORIZON_MSA_CLIENT_ID:-$saved_client}; fi
+        if [ -n "$saved_relay" ]; then export HORIZON_RELAY_URL=${HORIZON_RELAY_URL:-$saved_relay}; fi
+        export HORIZON_FRIENDS_PATH=${HORIZON_FRIENDS_PATH:-$saved_mode}
+    else
+        echo "Could not read saved Helium connections. Open Connections to update them." >&2
+    fi
+fi
+if [ "${1:-}" = --share-server ]; then exec "$bin/helium-party-link" share-server; fi
+if [ "${1:-}" = --replays ]; then
+    shift
+    if [ -f "$resources/horizon-resources.json" ]; then
+        export HORIZON_RESOURCES=${HORIZON_RESOURCES:-$resources}
+    fi
+    exec node "$root/helium/launcher/start.mjs" "$@"
+fi
+if [ ! -x "$bin/helium-launcher-native" ]; then
+    "$root/helium/build-launcher-linux"
+fi
+for file in horizon-official horizon-prepare; do
+    [ -x "$bin/$file" ] || { echo "Missing Helium runtime: $bin/$file" >&2; exit 1; }
+done
+mkdir -p "$version/.local/horizon-client"
+# Register the shipped build through Horizon's normal version and instance model.
+# Replace only symlinks we manage. Preserve any locally prepared resource directory.
+link_bundle() {
+    if [ -L "$2" ] || [ ! -e "$2" ]; then ln -sfnT "$1" "$2"; fi
+}
+link_bundle "$bin/horizon-official" "$version/horizon-client"
+if [ -x "$bin/horizon-server" ]; then link_bundle "$bin/horizon-server" "$version/horizon-server"; fi
+link_bundle "$bin/horizon-prepare" "$version/horizon-prepare"
+if [ -f "$bin/horizon-wasm-std.wasm" ]; then link_bundle "$bin/horizon-wasm-std.wasm" "$version/horizon-wasm-std.wasm"; fi
+# Replace the shipped companion on upgrade, preserving a customized instance package.
+mod_dir="$HORIZON_HOME/horizon-mods"
+mod_file="$mod_dir/helium_companion.hmod"
+if [ -f "$bin/helium_companion.hmod" ]; then
+    mkdir -p "$mod_dir"
+    (
+        flock -x 9
+        [ ! -L "$mod_file" ] || exit 0
+        previous=eb47a96e7025eba5eacec4719776d800fb6d34acfe71e89a45c35b9aea378aa3
+        marker="$mod_dir/.helium-companion.sha256"
+        if [ -f "$marker" ]; then read -r previous < "$marker"; fi
+        digest=$(sha256sum "$bin/helium_companion.hmod" | cut -d' ' -f1)
+        if [ -f "$mod_file" ]; then
+            installed=$(sha256sum "$mod_file" | cut -d' ' -f1)
+            if [ "$installed" != "$previous" ] && [ "$installed" != "$digest" ]; then exit 0; fi
+        fi
+        if [ "${installed:-}" != "$digest" ]; then
+            tmp=$(mktemp "$mod_dir/.helium-companion.XXXXXX")
+            trap 'rm -f "$tmp"' EXIT
+            cp "$bin/helium_companion.hmod" "$tmp"
+            mv -f "$tmp" "$mod_file"
+        fi
+        echo "$digest" > "$marker.tmp"
+        mv -f "$marker.tmp" "$marker"
+    ) 9>"$mod_dir/.helium-companion.lock"
+fi
+if [ -d "$root/helium/shaders/Helium-Optics" ]; then
+    mkdir -p "$HORIZON_HOME/shaderpacks"
+    link_bundle "$root/helium/shaders/Helium-Optics" "$HORIZON_HOME/shaderpacks/Helium-Optics"
+fi
+link_bundle "$root/research-lock.json" "$version/research-lock.json"
+link_bundle "$root/mods" "$version/mods"
+prepared=${HORIZON_RESOURCES:-"$root/.local/horizon-client/26.3"}
+if [ -f "$prepared/horizon-resources.json" ] && [ "$(realpath "$prepared")" != "$(realpath -m "$resources")" ]; then
+    link_bundle "$(realpath "$prepared")" "$resources"
+elif [ -L "$resources" ] && [ ! -e "$resources" ]; then
+    unlink "$resources"
+fi
+if [ ! -e "$HORIZON_HOME/options.txt" ] && [ ! -e "$HORIZON_HOME/horizon-graphics.txt" ]; then
+    mkdir -p "$HORIZON_HOME"
+    (cd "$root" && node --input-type=module -e 'import { applyProfile } from "./helium/launcher/runtime.mjs"; await applyProfile("performance");')
+fi
+touch "$version/.installed"
+exec "$bin/helium-launcher-native" "$@"

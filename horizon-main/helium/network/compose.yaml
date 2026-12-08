@@ -1,0 +1,13 @@
+services:
+  network:
+    build:
+      context: ..
+      dockerfile: network/Dockerfile
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      HELIUM_TRUST_LOOPBACK_PROXY: "1"
+    volumes:
+      - accounts:/var/lib/helium
+volumes:
+  accounts:

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121018" />
+    <meta
+      name="description"
+      content="Helium is a Rust-powered Minecraft Java client for Linux with a customizable HUD and fixed-frame replay exports."
+    />
+    <title>Helium Client — Minecraft in motion</title>
+    <link rel="icon" href="/icon.png" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#top" aria-label="Helium home"
+          ><img src="/mark.png" alt="" />Helium<span>Client</span></a
+        >
+        <div class="links">
+          <a href="#features">Features</a><a href="#studio">Replay Studio</a>
+        </div>
+        <a class="small-button" href="#download"
+          >Get Helium <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero wrap">
+        <div class="scene"></div>
+        <div class="hero-content">
+          <div class="edition"><i></i> MINECRAFT JAVA EDITION</div>
+          <h1>Minecraft,<br /><em>in motion.</em></h1>
+          <p>
+            A Rust-powered client for Linux. Tune your world, shape your HUD,
+            and take your best moments into Replay Studio.
+          </p>
+          <a class="button" href="/download/linux"
+            ><span aria-hidden="true">↓</span> Download for Linux</a
+          ><a class="text-link" href="#download">Setup guide ↗</a>
+        </div>
+        <div class="hero-mark"><img src="/mark.png" alt="" /></div>
+        <div class="caption">IN GAME <b>／</b> OVERWORLD AT DUSK</div>
+      </section>
+      <section class="wrap block" id="features">
+        <div class="section-title">
+          <p class="eyebrow">THE CLIENT</p>
+          <h2>Built around <em>your game.</em></h2>
+        </div>
+        <div class="cards">
+          <article>
+            <div class="pic">
+              <img
+                src="/village.jpg"
+                loading="lazy"
+                alt="A village surrounded by rolling hills"
+              />
+            </div>
+            <h3>Terrain performance</h3>
+            <p>
+              The Performance profile renders the world at 75% resolution and keeps the HUD sharp. Horizon’s Vulkan
+              renderer draws visible terrain in batches.
+            </p>
+          </article>
+          <article>
+            <div class="pic">
+              <img
+                src="/home.png"
+                loading="lazy"
+                alt="Helium client home screen"
+              />
+            </div>
+            <h3>Your PvP layout</h3>
+            <p>
+              Search 43 client settings in the launcher. Move and scale your HUD widgets in-game, then save up to three layouts.
+            </p>
+          </article>
+          <article>
+            <div class="pic">
+              <img
+                src="/underwater.webp"
+                loading="lazy"
+                alt="An underwater scene rendered in Minecraft"
+              />
+            </div>
+            <h3>Replay Studio</h3>
+            <p>
+              Record a session, revisit it in free camera, and export a video
+              from the launcher.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block" aria-label="Multiplayer and customization">
+        <div class="cards">
+          <article><h3>Party voice and chat</h3><p>Play on different servers and talk in one encrypted party. Use a shared friend directory for online status, private messages and invitations.</p></article>
+          <article><h3>Skin library</h3><p>Save Classic and Slim skins, preview both sides, and wear one on your selected Minecraft account.</p></article>
+          <article><h3>Host from your PC</h3><p>Share an open world or run a dedicated server from the launcher. The download includes a relay you can run on your own internet-connected host.</p></article>
+        </div>
+      </section>
+      <section class="wrap studio" id="studio">
+        <div>
+          <p class="eyebrow">REPLAY STUDIO</p>
+          <h2>Keep the <em>whole scene.</em></h2>
+          <p>
+            Start and stop recording in-game with
+            <code>/studio record start</code> and
+            <code>/studio record stop</code>. Open <code>./helium-launcher --replays</code>, select the recording, choose a resolution and frame rate, and export a
+            H.264 MP4.
+          </p>
+          <a class="text-link" href="#download">Get the launcher ↗</a>
+        </div>
+        <figure>
+          <img
+            src="/night.webp"
+            loading="lazy"
+            alt="A moonlit Minecraft village"
+          />
+          <figcaption>OVERWORLD <b>／</b> NIGHT</figcaption>
+        </figure>
+      </section>
+      <section id="download" class="wrap download">
+        <img src="/icon.png" alt="" />
+        <div>
+          <p class="eyebrow">LINUX x86_64</p>
+          <h2>Launch Helium.</h2>
+          <p>
+            Extract the Linux archive and run <code>./helium-launcher</code>.
+            Open the Helium instance in the native launcher and press Play.
+            Use Node.js 20+, a Vulkan driver, and your own Minecraft Java 26.3
+            files. Resource preparation requires a Java 25 JDK. The included
+            FFmpeg tools use Debian 13 multimedia libraries.
+          </p>
+          <a class="button" href="/download/linux">↓ Download the launcher</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"><img src="/mark.png" alt="" />Helium</a
+      ><span
+        >Independent Minecraft client. Unaffiliated with Mojang or
+        Microsoft.</span
+      >
+    </footer>
+  </body>
+</html>

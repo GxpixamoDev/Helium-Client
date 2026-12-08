@@ -1,0 +1,10 @@
+**
+!brand/
+!brand/mark-256.png
+!party/
+!party/*.mjs
+!party/package*.json
+!party/cosmetics/
+!party/cosmetics/*.json
+!party/shop/
+!party/shop/*

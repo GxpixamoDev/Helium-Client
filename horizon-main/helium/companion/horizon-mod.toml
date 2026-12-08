@@ -1,0 +1,11 @@
+id = "helium_companion"
+name = "Helium Companion"
+version = "0.2.0"
+description = "Private party chat, target information, compass, saturation, numeric ping, stopwatch and world markers."
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "6b45455f81100d264e6a5ac874cf572d93005663a328b11467f8ef7ffc2d99f4443aa4f90aa7f0ce91ac726be0c9d285b3a51ee08c7a89b7288bf346e1fa3dfc"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
